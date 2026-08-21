@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Validation</title>
+  <style>
+    input {
+      margin: 5px;
+      padding: 5px;
+    }
+    .error {
+      border: 2px solid red;
+      background-color: #ffe5e5;
+    }
+  </style>
+</head>
+<body>
+  <h2>Login Form</h2>
+
+  <form onsubmit="return validateForm()">
+    <label>Username: </label>
+    <input type="text" id="username"><br>
+
+    <label>Password: </label>
+    <input type="password" id="password"><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      
+      let user = document.getElementById("username");
+      let pass = document.getElementById("password");
+
+      
+      user.classList.remove("error");
+      pass.classList.remove("error");
+
+     
+      if (user.value === "admin" && pass.value === "india") {
+        
+        window.location = "home.html";
+        return false; 
+      } else {
+
+        user.classList.add("error");
+        pass.classList.add("error");
+        alert("Invalid Username or Password!");
+        return false; 
+      }
+    }
+  </script>
+</body>
+</html>

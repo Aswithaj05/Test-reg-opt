@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Repeat Name Example</title>
+  <style>
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px solid black;
+      width: 300px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Repeat the Name</h2>
+
+  Enter Number: <input type="text" id="num"><br><br>
+  Enter Name: <input type="text" id="name"><br><br>
+
+  <button onclick="displayName()">Show</button>
+
+  <div id="output"></div>
+
+  <script>
+    function displayName() {
+  
+      let number = document.getElementById("num").value;
+      let name = document.getElementById("name").value;
+
+      number = parseInt(number);
+
+      let output = document.getElementById("output");
+      output.innerHTML = "";
+
+      for (let i = 0; i < number; i++) {
+        output.innerHTML += name + "<br>";
+      }
+    }
+  </script>
+</body>
+</html>
